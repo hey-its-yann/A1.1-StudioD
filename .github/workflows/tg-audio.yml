@@ -5,7 +5,7 @@ on:
     inputs:
       folder:
         description: 'اسم مجلد الصوتيات'
-        default: 'A1.1 Audio'
+        default: 'StudioD-A1.1'
         required: true
 
 permissions:
@@ -22,20 +22,34 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           FOLDER: ${{ github.event.inputs.folder }}
         run: |
+          pip install -q requests
           python3 - << 'EOF'
-          import os, json, urllib.request
+          import os, time, requests
 
           token = os.environ["BOT_TOKEN"]
           folder = os.environ["FOLDER"].strip("/")
           os.makedirs(folder, exist_ok=True)
           api = f"https://api.telegram.org/bot{token}"
 
+          session = requests.Session()
+
+          def get_with_retry(url, stream=False):
+              for attempt in range(5):
+                  try:
+                      r = session.get(url, stream=stream, timeout=30)
+                      r.raise_for_status()
+                      return r
+                  except Exception as e:
+                      print(f"Retry {attempt+1}/5 after error: {e}", flush=True)
+                      time.sleep(3)
+              raise RuntimeError(f"Failed after 5 attempts: {url}")
+
           offset = 0
           count = 0
 
           while True:
               url = f"{api}/getUpdates?limit=100" + (f"&offset={offset}" if offset else "")
-              data = json.loads(urllib.request.urlopen(url).read())
+              data = get_with_retry(url).json()
               updates = data.get("result", [])
               if not updates:
                   break
@@ -51,16 +65,20 @@ jobs:
                   file_name = media.get("file_name") or f"{media.get('title', file_id)}.mp3"
                   file_name = file_name.replace("/", "_")
 
-                  info = json.loads(urllib.request.urlopen(f"{api}/getFile?file_id={file_id}").read())
+                  info = get_with_retry(f"{api}/getFile?file_id={file_id}").json()
                   file_path = info["result"]["file_path"]
                   dl_url = f"https://api.telegram.org/file/bot{token}/{file_path}"
 
                   dest = os.path.join(folder, file_name)
-                  print(f"Downloading: {dest}")
-                  urllib.request.urlretrieve(dl_url, dest)
+                  print(f"[{count+1}] Downloading: {dest}", flush=True)
+                  r = get_with_retry(dl_url, stream=True)
+                  with open(dest, "wb") as f:
+                      for chunk in r.iter_content(chunk_size=65536):
+                          f.write(chunk)
                   count += 1
+                  time.sleep(0.15)
 
-          print(f"Done! Total files downloaded: {count}")
+          print(f"Done! Total files downloaded: {count}", flush=True)
           EOF
 
       - name: Push to GitHub
@@ -68,4 +86,4 @@ jobs:
           git config user.name "GitHub Action"
           git config user.email "action@github.com"
           git add .
-          git diff --staged --quiet || (git commit -m "Add audio files to A1.1 Audio" && git push)
+          git diff --staged --quiet || (git commit -m "Add audio files to StudioD-A1.1" && git push)
