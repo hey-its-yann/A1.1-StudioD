@@ -1,0 +1,71 @@
+name: Telegram Audio Batch to GitHub
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: 'اسم مجلد الصوتيات'
+        default: 'A1.1 Audio'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch_audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all audio files from Bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          FOLDER: ${{ github.event.inputs.folder }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, urllib.request
+
+          token = os.environ["BOT_TOKEN"]
+          folder = os.environ["FOLDER"].strip("/")
+          os.makedirs(folder, exist_ok=True)
+          api = f"https://api.telegram.org/bot{token}"
+
+          offset = 0
+          count = 0
+
+          while True:
+              url = f"{api}/getUpdates?limit=100" + (f"&offset={offset}" if offset else "")
+              data = json.loads(urllib.request.urlopen(url).read())
+              updates = data.get("result", [])
+              if not updates:
+                  break
+
+              for u in updates:
+                  offset = u["update_id"] + 1
+                  msg = u.get("message") or u.get("channel_post") or {}
+                  media = msg.get("audio") or msg.get("document") or msg.get("voice")
+                  if not media:
+                      continue
+
+                  file_id = media["file_id"]
+                  file_name = media.get("file_name") or f"{media.get('title', file_id)}.mp3"
+                  file_name = file_name.replace("/", "_")
+
+                  info = json.loads(urllib.request.urlopen(f"{api}/getFile?file_id={file_id}").read())
+                  file_path = info["result"]["file_path"]
+                  dl_url = f"https://api.telegram.org/file/bot{token}/{file_path}"
+
+                  dest = os.path.join(folder, file_name)
+                  print(f"Downloading: {dest}")
+                  urllib.request.urlretrieve(dl_url, dest)
+                  count += 1
+
+          print(f"Done! Total files downloaded: {count}")
+          EOF
+
+      - name: Push to GitHub
+        run: |
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git add .
+          git diff --staged --quiet || (git commit -m "Add audio files to A1.1 Audio" && git push)
