@@ -1,0 +1,218 @@
+/* =========================================================
+   Studio d A1 — Shared Stylesheet (assets/shared.css)
+   Unified typography, gender cards, rainbow shell, sidebar & drawer
+   ========================================================= */
+
+:root {
+  --rb-grad: linear-gradient(90deg, #ff5c8a 0%, #ff8a3d 18%, #facc15 36%, #22c55e 54%, #38bdf8 72%, #8b5cf6 88%, #ec4899 100%);
+  --rb-soft: linear-gradient(120deg, #fdf2f8 0%, #fff7ed 22%, #fefce8 44%, #ecfdf5 66%, #eff6ff 85%, #faf5ff 100%);
+  --sb-collapsed: 64px;
+  --sb-expanded: 214px;
+}
+
+/* Base typography (Arabic Cairo + German Inter) */
+html, body, button, input, select, textarea, option {
+  font-family: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+body {
+  color: #0f172a;
+  background-color: #f8faff;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(251, 207, 232, 0.35), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(186, 230, 253, 0.38), transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(254, 240, 138, 0.25), transparent 42%);
+}
+
+/* Exact Units 1 & 2 background & base reset preservation */
+body.theme-u12 * { box-sizing: border-box; }
+html:has(body.theme-u12), body.theme-u12 {
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 92, 138, 0.10), transparent 36%),
+    radial-gradient(circle at 92% 18%, rgba(56, 189, 248, 0.11), transparent 38%),
+    radial-gradient(circle at 80% 85%, rgba(139, 92, 246, 0.10), transparent 40%),
+    radial-gradient(circle at 18% 82%, rgba(34, 197, 94, 0.09), transparent 36%),
+    #f8fafc;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body.theme-u12 button,
+body.theme-u12 input,
+body.theme-u12 select,
+body.theme-u12 textarea,
+body.theme-u12 option {
+  font-family: 'Cairo', 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+}
+
+/* Bilingual LTR German containers with Cairo fallback for Arabic glyphs */
+.de {
+  font-family: 'Inter', 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.ltr-box {
+  direction: ltr;
+  text-align: left;
+  font-family: 'Inter', 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
+}
+.font-mono {
+  font-family: 'Inter', 'Cairo', ui-monospace, SFMono-Regular, monospace !important;
+}
+
+/* Top rainbow strip & decorative cards */
+.rainbow-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  z-index: 60;
+  background: linear-gradient(90deg, #ec4899 0%, #f97316 20%, #eab308 40%, #10b981 60%, #0ea5e9 80%, #7c3aed 100%);
+}
+body.theme-u12 .rainbow-top-bar {
+  background: var(--rb-grad);
+}
+
+.rainbow-border-card {
+  padding: 2px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f472b6, #fb923c, #facc15, #34d399, #38bdf8, #a78bfa);
+}
+body.theme-u12 .rainbow-border-card {
+  background: var(--rb-grad);
+  padding: 3px;
+  border-radius: 1.5rem;
+}
+
+.rb-bar { background: var(--rb-grad); }
+.rb-soft {
+  background: linear-gradient(135deg, rgba(255,255,255,0.97) 0%, rgba(253,242,248,0.94) 35%, rgba(240,249,255,0.95) 70%, rgba(255,255,255,0.98) 100%);
+}
+body.theme-u12 .rb-soft {
+  background: var(--rb-soft);
+}
+
+/* Grammatical gender cards */
+.g-der { background: #f0f7ff; border: 1.5px solid #93c5fd; border-top: 4px solid #2563eb; }
+.g-der .g-word { color: #1d4ed8; }
+.g-die { background: #fdf2f8; border: 1.5px solid #f9a8d4; border-top: 4px solid #db2777; }
+.g-die .g-word { color: #be185d; }
+.g-das { background: #ecfdf5; border: 1.5px solid #6ee7b7; border-top: 4px solid #059669; }
+.g-das .g-word { color: #047857; }
+.g-plural { background: #fefce8; border: 1.5px solid #fde047; border-top: 4px solid #d97706; }
+.g-plural .g-word { color: #b45309; }
+
+body.theme-u12 .g-der { border-top-width: 5px; }
+body.theme-u12 .g-die { border-top-width: 5px; }
+body.theme-u12 .g-das { border-top-width: 5px; }
+body.theme-u12 .g-plural { border-top-width: 5px; }
+
+/* Micro-interactions & helpers */
+.tab-btn { transition: all 0.2s ease; }
+.verb-list div { padding: 3px 0; border-bottom: 1px dashed rgba(15,23,42,0.09); }
+.verb-list div:last-child { border-bottom: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.sb-scroll::-webkit-scrollbar { width: 0; height: 0; }
+.sb-scroll { scrollbar-width: none; }
+
+.tts-btn { transition: transform 0.15s ease; }
+.tts-btn:hover { transform: scale(1.06); }
+body.theme-u12 .tts-btn:hover { transform: scale(1.05); }
+
+.card-hover { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.card-hover:hover { transform: translateY(-2px); }
+body.page-index .card-hover:hover { transform: translateY(-3px); }
+body.theme-u12 .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -8px rgba(15,23,42,0.12); }
+
+.btn-tap { transition: transform 0.14s ease, box-shadow 0.14s ease; }
+.btn-tap:active { transform: scale(0.97); }
+
+/* Desktop Collapsible Left Sidebar */
+#desktop-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100dvh;
+  z-index: 50;
+  transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s ease;
+}
+
+body.page-index #desktop-sidebar {
+  transition: width 220ms ease, background 280ms ease;
+}
+
+body:not(.page-index) #desktop-sidebar {
+  width: var(--sb-collapsed);
+  overflow: hidden;
+  padding-top: 8px;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.14);
+  user-select: none;
+}
+body:not(.page-index) #desktop-sidebar.sb-expanded {
+  width: var(--sb-expanded);
+}
+.sb-inner-track {
+  width: var(--sb-expanded);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+body:not(.page-index) #desktop-sidebar:not(.sb-expanded) .sb-inner-track {
+  width: var(--sb-collapsed);
+}
+
+.sb-vertical-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+body:not(.page-index) .sb-vertical-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 220px;
+}
+
+/* Mobile Slide-Out Drawer */
+body.page-index #mobile-drawer {
+  transition: transform 240ms ease, background 280ms ease;
+  transform: translateX(-105%);
+}
+
+#mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+#mobile-drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body:not(.page-index) #mobile-drawer {
+  position: fixed;
+  top: 8px;
+  bottom: 0;
+  left: 0;
+  width: 274px;
+  max-width: 84vw;
+  z-index: 58;
+  transform: translateX(-100%);
+  transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s ease;
+  overflow-y: auto;
+}
+body:not(.page-index) #mobile-drawer.open {
+  transform: translateX(0);
+}

@@ -8,137 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <style>
-    :root {
-      --sb-collapsed: 64px;
-      --sb-expanded: 214px;
-    }
-    html, body, button, input, select, textarea, option {
-      font-family: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
-    }
-    body {
-      color: #0f172a;
-      background-color: #f8faff;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(251, 207, 232, 0.35), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(186, 230, 253, 0.38), transparent 38%),
-        radial-gradient(circle at 50% 92%, rgba(254, 240, 138, 0.25), transparent 42%);
-    }
-    .de {
-      font-family: 'Inter', 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    .ltr-box {
-      direction: ltr;
-      text-align: left;
-      font-family: 'Inter', 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
-    }
-    .font-mono {
-      font-family: 'Inter', 'Cairo', ui-monospace, SFMono-Regular, monospace !important;
-    }
-    .rainbow-top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-      z-index: 60;
-      background: linear-gradient(90deg, #ec4899 0%, #f97316 20%, #eab308 40%, #10b981 60%, #0ea5e9 80%, #7c3aed 100%);
-    }
-    .rainbow-border-card {
-      padding: 2px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #f472b6, #fb923c, #facc15, #34d399, #38bdf8, #a78bfa);
-    }
-    .rb-soft {
-      background: linear-gradient(135deg, rgba(255,255,255,0.97) 0%, rgba(253,242,248,0.94) 35%, rgba(240,249,255,0.95) 70%, rgba(255,255,255,0.98) 100%);
-    }
-    .g-der { background: #f0f7ff; border: 1.5px solid #93c5fd; border-top: 4px solid #2563eb; }
-    .g-der .g-word { color: #1d4ed8; }
-    .g-die { background: #fdf2f8; border: 1.5px solid #f9a8d4; border-top: 4px solid #db2777; }
-    .g-die .g-word { color: #be185d; }
-    .g-das { background: #ecfdf5; border: 1.5px solid #6ee7b7; border-top: 4px solid #059669; }
-    .g-das .g-word { color: #047857; }
-    .g-plural { background: #fefce8; border: 1.5px solid #fde047; border-top: 4px solid #d97706; }
-    .g-plural .g-word { color: #b45309; }
-    .tts-btn { transition: transform 0.15s ease; }
-    .tts-btn:hover { transform: scale(1.06); }
-    .card-hover { transition: transform 0.18s ease, box-shadow 0.18s ease; }
-    .card-hover:hover { transform: translateY(-2px); }
-
-    /* Desktop Collapsible Left Sidebar */
-    #desktop-sidebar {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      height: 100dvh;
-      width: var(--sb-collapsed);
-      z-index: 50;
-      transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s ease;
-      overflow: hidden;
-      padding-top: 8px;
-      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.14);
-      user-select: none;
-    }
-    #desktop-sidebar.sb-expanded {
-      width: var(--sb-expanded);
-    }
-    .sb-inner-track {
-      width: var(--sb-expanded);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-    #desktop-sidebar:not(.sb-expanded) .sb-inner-track {
-      width: var(--sb-collapsed);
-    }
-    .sb-scroll::-webkit-scrollbar { width: 0; height: 0; }
-    .sb-scroll { scrollbar-width: none; }
-    .sb-vertical-title {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 0.02em;
-      color: rgba(255, 255, 255, 0.92);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-height: 220px;
-    }
-
-    /* Mobile Slide-Out Drawer */
-    #mobile-drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 55;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    #mobile-drawer-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    #mobile-drawer {
-      position: fixed;
-      top: 8px;
-      bottom: 0;
-      left: 0;
-      width: 274px;
-      max-width: 84vw;
-      z-index: 58;
-      transform: translateX(-100%);
-      transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s ease;
-      overflow-y: auto;
-    }
-    #mobile-drawer.open {
-      transform: translateX(0);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/shared.css" />
+  <script src="assets/shared.js"></script>
 </head>
 <body class="min-h-screen">
   <div class="rainbow-top-bar"></div>
@@ -2975,23 +2846,7 @@ deine Kirsten</pre>
       });
     }
 
-    function goHome() {
-      window.location.href = './index.html';
-    }
-
-    function speakDe(text) {
-      try {
-        if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "de-DE"; u.rate = 0.92;
-        const dv = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
-        if (dv) u.voice = dv;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
-    document.querySelectorAll("audio.gh-audio").forEach(a => {
+document.querySelectorAll("audio.gh-audio").forEach(a => {
       if (a.dataset.mp3) a.src = "StudioD-A1.1/" + encodeURIComponent(a.dataset.mp3);
     });
 
